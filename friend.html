@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Special Friend | 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+    radial-gradient(circle at top, #38270d, transparent 50%),
+    #050505;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: #e8bd63;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: .2; transform: scale(.6); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    animation: appear 1s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    color: #d9ae55;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(40px, 9vw, 70px);
+    color: #f4d17d;
+    text-shadow: 0 0 25px #c18a2d;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #edca7b;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #c9c0ae;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+button {
+    background: linear-gradient(135deg, #f6dc91, #b77c20);
+    color: #140d03;
+    border: 1px solid #f9df9a;
+    border-radius: 30px;
+    padding: 15px 32px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 0 20px #bd862b66;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.gift {
+    font-size: 120px;
+    margin: 25px;
+    animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+.box {
+    padding: 35px 22px;
+    border: 1px solid #b98b39;
+    background: #17120b;
+    border-radius: 20px;
+    box-shadow: 0 0 35px #bd862b33;
+    margin-top: 25px;
+}
+
+.counter {
+    color: #d9ae55;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+.footer {
+    margin-top: 40px;
+    color: #927b4d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+#celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(700deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<div id="celebration"></div>
+
+<div class="container">
+
+<!-- WELCOME -->
+
+<section class="screen active" id="screen1">
+
+<div class="tag">A LITTLE GIFT FOR YOU</div>
+
+<h1>Happy New Year</h1>
+
+<h1>2027</h1>
+
+<p>
+To my wonderful friend,<br>
+this little surprise is specially for you.
+</p>
+
+<button onclick="openScreen(2)">
+LET'S BEGIN ✨
+</button>
+
+<div class="footer">MADE WITH LOVE • 2027</div>
+
+</section>
+
+
+<!-- GIFT -->
+
+<section class="screen" id="screen2">
+
+<div class="tag">SOMETHING SPECIAL IS WAITING</div>
+
+<h1>For You</h1>
+
+<div class="gift">🎁</div>
+
+<p>
+A little box full of friendship,<br>
+happiness and beautiful wishes.
+</p>
+
+<button onclick="openScreen(3)">
+OPEN MY SURPRISE
+</button>
+
+</section>
+
+
+<!-- INTRO MESSAGE -->
+
+<section class="screen" id="screen3">
+
+<div class="tag">DEAR MY FRIEND</div>
+
+<h1>Hey You! ❤️</h1>
+
+<p>
+Before this year begins,<br>
+I just want to tell you something...
+<br><br>
+Some people make ordinary days<br>
+feel extraordinary. You're one of them!
+</p>
+
+<button onclick="startMessages()">
+READ YOUR MESSAGES →
+</button>
+
+</section>
+
+
+<!-- MESSAGES -->
+
+<section class="screen" id="screen4">
+
+<div class="tag">A MESSAGE FROM MY HEART</div>
+
+<h1 style="font-size:42px">Dear Friend ✨</h1>
+
+<div class="box">
+
+<h2 id="messageTitle">Surprise 1</h2>
+
+<p id="message"></p>
+
+</div>
+
+<div class="counter" id="counter"></div>
+
+<button onclick="nextMessage()" id="nextBtn">
+NEXT SURPRISE →
+</button>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="screen" id="screen5">
+
+<div class="tag">A NEW YEAR, NEW MEMORIES</div>
+
+<h1>Cheers To Us!</h1>
+
+<div class="gift">🥂</div>
+
+<p>
+Thank you for being a part of my life.
+<br>
+May this year bring you endless happiness,
+success and countless reasons to smile.
+<br><br>
+Stay crazy, stay happy and always be YOU!
+</p>
+
+<h1 style="font-size:38px;margin-top:25px">
+HAPPY NEW YEAR 2027
+</h1>
+
+<button onclick="location.reload()">
+REPLAY YOUR GIFT ↻
+</button>
+
+</section>
+
+</div>
+
+
+<script>
+
+// STARS
+
+for(let i=0;i<80;i++){
+
+    let star=document.createElement("span");
+
+    star.className="star";
+    star.innerHTML="✦";
+
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.fontSize=(8+Math.random()*15)+"px";
+    star.style.animationDelay=Math.random()*3+"s";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+
+// SCREEN CHANGE
+
+function openScreen(n){
+
+    document.querySelectorAll(".screen").forEach(s=>{
+        s.classList.remove("active");
+    });
+
+    document.getElementById("screen"+n).classList.add("active");
+
+}
+
+
+// FRIEND MESSAGES
+
+const friendshipMessages=[
+
+{
+title:"A Beautiful Friendship ❤️",
+text:"Life is more beautiful when you have amazing friends. Thank you for being one of the best parts of my journey!"
+},
+
+{
+title:"A Little Reminder ✨",
+text:"No matter how busy life gets, never forget how special you are. You deserve all the happiness in this world!"
+},
+
+{
+title:"Let's Be Crazy 😂",
+text:"New year, same crazy us! More silly talks, random jokes, endless laughter and unforgettable memories!"
+},
+
+{
+title:"My Wish For You 💛",
+text:"May all your dreams come true. May every challenge make you stronger and every day bring you happiness!"
+},
+
+{
+title:"Forever Friendship 🫶",
+text:"Thank you for all the laughs, support and wonderful moments. Here's to another year of beautiful friendship!"
+}
+
+];
+
+let index=0;
+
+
+function startMessages(){
+
+    index=0;
+    openScreen(4);
+    displayMessage();
+
+}
+
+
+function displayMessage(){
+
+    document.getElementById("messageTitle").innerText=
+    friendshipMessages[index].title;
+
+    document.getElementById("message").innerText=
+    friendshipMessages[index].text;
+
+    document.getElementById("counter").innerText=
+    "SURPRISE "+(index+1)+" / "+friendshipMessages.length;
+
+    document.getElementById("nextBtn").innerText=
+    index===friendshipMessages.length-1
+    ?"OPEN FINAL SURPRISE 🎆"
+    :"NEXT SURPRISE →";
+
+}
+
+
+function nextMessage(){
+
+    if(index<friendshipMessages.length-1){
+
+        index++;
+        displayMessage();
+
+    }else{
+
+        openScreen(5);
+        celebration();
+
+    }
+
+}
+
+
+// GOLDEN CELEBRATION
+
+function celebration(){
+
+    const area=document.getElementById("celebration");
+
+    area.innerHTML="";
+
+    for(let i=0;i<100;i++){
+
+        let piece=document.createElement("span");
+
+        piece.className="confetti";
+
+        piece.innerHTML=["✦","★","✧","●"][i%4];
+
+        piece.style.left=Math.random()*100+"%";
+        piece.style.color="#e8bd58";
+        piece.style.fontSize=(10+Math.random()*18)+"px";
+        piece.style.animationDelay=Math.random()*2+"s";
+
+        area.appendChild(piece);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
